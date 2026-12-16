@@ -15,8 +15,7 @@ BAUD_RATE = 115200
 # Untuk suplai sensor 3.3V, nilai penuh berada di sekitar 26400.
 # Jika saat ditekan penuh nilai ADC sensor hanya naik sampai misal 12000,
 # ubah angka ini menjadi 12000.0 agar warna merahnya maksimal.
-ADC_MIN = 200.0
-ADC_MAX = 800.0
+ADC_MAX = 10000.0
 
 # Koordinat normalisasi 8 titik sensor KIRI (S01 - S08)
 SENSOR_COORDS_LEFT = [
@@ -457,7 +456,7 @@ class PlantarConceptDashboard:
 
             if latest_adc is not None:
                 self.raw_adc = np.clip(latest_adc, 0, 32767).astype(int)
-                self.raw_values = np.clip((latest_adc - ADC_MIN) / (ADC_MAX - ADC_MIN), 0.0, 1.0)
+                self.raw_values = np.clip(latest_adc / ADC_MAX, 0.0, 1.0)
                 self.last_packet_time = time.time()
                 self.lbl_mode.config(text="ESP32-S3 Terhubung (Live)", bg="#dcfce7", fg="#166534")
                 self._render_dashboard()

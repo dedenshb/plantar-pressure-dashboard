@@ -9,7 +9,7 @@ from datetime import datetime
 # ==========================================================
 # KONFIGURASI UTAMA (Ubah ke False saat ESP32-S3 siap)
 # ==========================================================
-SIMULATION_MODE = True
+SIMULATION_MODE = False
 SERIAL_PORT = "/dev/ttyACM0"  # Alternatif: "/dev/ttyUSB0"
 BAUD_RATE = 115200
 MAX_KPA = 350.0
